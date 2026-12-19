@@ -1,14 +1,15 @@
-# Pixel Quest
+# BlockBurst
 
-Game 2D platformer sederhana yang dibuat dengan **Unity 6** sebagai tugas akhir mata kuliah **Pengembangan Game** (UCP 3).
+Game 2D puzzle sederhana yang dibuat dengan **Unity 6** sebagai tugas akhir mata kuliah **Pengembangan Game** (UCP 3).
 
 ## Tentang Game
 
-Seorang petualang kecil harus mengambil kembali koin kerajaan yang dicuri monster. Pemain melewati 3 level (padang rumput, gua, kastil) dengan cara berlari, melompat, mengumpulkan koin, menghindari rintangan, lalu mencapai pintu di ujung level.
+Pemain menyusun blok berbagai bentuk ke dalam grid 8x8 dengan cara drag and drop. Setiap baris atau kolom yang terisi penuh akan hancur dan menambah skor. Beberapa hancuran beruntun menghasilkan combo. Game berakhir ketika tidak ada lagi blok yang muat di grid.
 
-- **Genre:** 2D platformer side-view (terinspirasi Super Mario Bros)
+- **Genre:** 2D puzzle (terinspirasi Block Blast)
 - **Mode:** Single-player, real-time
 - **Engine:** Unity 6 (6000.x) dengan Input System
+- **Level:** 3 level dengan target skor berbeda (misalnya 500, 1000, 2000). Mencapai target membuka level berikutnya.
 
 ## Kelompok
 
@@ -19,39 +20,47 @@ Seorang petualang kecil harus mengambil kembali koin kerajaan yang dicuri monste
 
 ## Alur Scene
 
-`MainMenu` → `Level1` → `Level2` → `Level3` → `Win`
+`MainMenu` → `Game` (Level 1-3) → `Win`
 
-Jika nyawa habis di level mana pun → `GameOver` (pilihan Retry atau kembali ke Menu).
+Jika tidak ada blok yang bisa ditempatkan lagi → `GameOver` (pilihan Retry atau kembali ke Menu).
+
+## Cara Bermain
+
+1. Setiap giliran muncul 3 blok di bagian bawah layar.
+2. Drag blok ke grid, lalu lepas untuk menempatkannya.
+3. Susun blok hingga satu baris atau kolom penuh, maka baris/kolom itu hancur.
+4. Hancurkan beberapa baris/kolom sekaligus untuk bonus skor dan combo.
+5. Capai target skor level untuk lanjut ke level berikutnya.
 
 ## Kontrol
 
-| Aksi | Tombol |
+| Aksi | Input |
 |---|---|
-| Gerak kiri / kanan | A / D atau panah kiri / kanan |
-| Lompat | Spasi |
+| Ambil dan geser blok | Klik tahan dan drag mouse (atau sentuh layar) |
+| Tempatkan blok | Lepas klik di atas grid |
 
 ## Penerapan Konsep Perkuliahan
 
 | Konsep | Implementasi |
 |---|---|
-| Player input | Gerak dan lompat memakai Unity Input System |
-| Trigger / collider | Pengambilan koin, duri, checkpoint, pintu level, injak musuh |
-| Instantiate dan Destroy | Koin hilang saat diambil, efek partikel, spawn objek saat permainan berjalan |
-| Physics | Rigidbody2D untuk gravitasi dan lompat |
-| Audio | Musik latar dan efek suara (lompat, koin, damage, menang) |
-| Coroutine | Efek berkedip setelah terkena damage, transisi fade antar scene, delay respawn |
-| User Interface | Menu utama, HUD (skor, koin, nyawa), layar Game Over dan Win |
-| Scene flow | Perpindahan antar scene menu, level, game over, dan win |
-| Data persistence | Penyimpanan high score dan progres dengan PlayerPrefs |
+| Player input | Drag and drop blok memakai Unity Input System (mouse/touch) |
+| Trigger / collider | Deteksi posisi blok terhadap sel grid dan validasi penempatan |
+| Instantiate dan Destroy | Spawn 3 blok baru tiap giliran, hancurkan sel saat baris/kolom penuh, efek partikel |
+| Perpindahan dan perubahan object | Blok mengikuti kursor, snap ke grid, perubahan warna dan scale (dipilih sebagai pengganti Physics) |
+| Audio | Musik latar dan efek suara (taruh blok, clear baris, combo, game over) |
+| Coroutine | Animasi sel hancur berurutan, efek combo, transisi fade antar scene |
+| User Interface | Menu utama, HUD (skor, high score, target level), layar Game Over dan Win |
+| Scene flow | Perpindahan antar scene menu, game, game over, dan win |
+| Data persistence | Penyimpanan high score dan progres level dengan PlayerPrefs |
 
 ## Struktur Project
 
 ```
 Assets/
-├── Scenes/      # MainMenu, Level1-3, GameOver, Win
-├── Scripts/     # PlayerController, EnemyPatrol, Coin, Checkpoint,
-│                # LevelExit, GameManager, SceneLoader, UIManager
-├── Prefabs/
+├── Scenes/      # MainMenu, Game, GameOver, Win
+├── Scripts/     # GridManager, BlockSpawner, DraggableBlock, ScoreManager,
+│                # GameManager, SceneLoader, UIManager
+├── Prefabs/     # Cell, Block shapes
 ├── Sprites/
 └── Audio/
 ```
@@ -68,8 +77,8 @@ Assets/
 
 ## Aset
 
-- Sprite: [Kenney.nl](https://kenney.nl)
 - Audio: `[isi sumber audio]`
+- Visual: dibuat sendiri memakai sprite kotak sederhana
 
 ## Lisensi
 
