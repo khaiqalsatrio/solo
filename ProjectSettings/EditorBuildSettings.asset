@@ -4,6 +4,18 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 4c64fdcce3184704ba9057372f29d88b
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: 25a2b036e64fd3043bf4e08235d8eb43
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: 61dbf28dada6912488d4976a0fd95552
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
