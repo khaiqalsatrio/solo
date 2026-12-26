@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] GridManager grid;
     [SerializeField] BlockSpawner spawner;
-    [SerializeField] ScoreManager score;
+     [SerializeField] ScoreManager score;
     [SerializeField] UIManager ui;
     [SerializeField] int[] levelTargets = { 500, 1000, 2000 };
     [SerializeField] int[] prefilledCells = { 0, 5, 7 };
